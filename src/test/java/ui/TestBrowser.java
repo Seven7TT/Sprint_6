@@ -1,12 +1,13 @@
 package ui;
 
+import constant.Url;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-public class testBrowser {
+public class TestBrowser {
     WebDriver driver;
 
     @BeforeEach
@@ -19,7 +20,12 @@ public class testBrowser {
         // options.addArguments("--headless");
 
         driver = new ChromeDriver(options);
-        driver.get("https://qa-scooter.education-services.ru/");
+        driver.get(Url.URL);
     }
+
+    @AfterEach
+    public void tearDown() {
+            driver.quit();
+        }
 
 }
